@@ -936,7 +936,13 @@
 
       try {
         const res = await fetch(`api/search?email=${encodeURIComponent(email)}`);
-        const data = await res.json();
+        let data;
+        try {
+          data = await res.json();
+        } catch (parseError) {
+          throw new Error('Réponse inattendue du serveur d’audit. Réessayez dans un instant.');
+        }
+        if (!data || typeof data !== 'object') data = {};
 
 
         if (!res.ok) {
