@@ -96,6 +96,7 @@
     }
     .nav-links a {
       color: var(--muted);
+      white-space: nowrap;
       text-decoration: none;
       transition: color 0.2s;
     }
@@ -583,6 +584,287 @@
     }
 
 
+    /* Onglets e-mail / mot de passe */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      max-width: 420px;
+      margin: 0 auto;
+      padding: 6px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .tab {
+      flex: 1;
+      min-height: 44px;
+      padding: 10px 16px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .tab:hover { color: var(--text); }
+    .tab.is-active {
+      background: rgba(56, 189, 248, 0.12);
+      border-color: var(--border-soft);
+      color: var(--accent);
+    }
+    .tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .tab-panel { margin-top: 28px; }
+    .tab-panel[hidden] { display: none !important; }
+
+
+    /* Vérification de mot de passe */
+    .pw-card {
+      max-width: 760px;
+      margin: 0 auto 20px;
+      padding: 24px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .pw-card h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .pw-lead {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .pw-lead code, .pw-note code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      color: var(--accent);
+      overflow-wrap: anywhere;
+    }
+    .pw-form { display: flex; gap: 10px; flex-wrap: wrap; }
+    .pw-input-shell {
+      flex: 1 1 240px;
+      display: flex;
+      align-items: center;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .pw-input-shell:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.12);
+    }
+    .pw-input-shell input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-size: 15px;
+      padding: 12px 14px;
+      font-family: inherit;
+    }
+    .pw-eye {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      flex: 0 0 44px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .pw-eye svg[hidden] { display: none !important; }
+    .pw-eye:hover { color: var(--text); }
+    .pw-eye.is-on { color: var(--accent); }
+    .pw-result { margin-top: 16px; }
+    .pw-verdict {
+      padding: 16px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .pw-verdict h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .pw-verdict p { font-size: 13.5px; color: var(--muted); }
+    .pw-verdict p + p { margin-top: 8px; }
+    .pw-verdict.bad { background: var(--danger-bg); border-color: rgba(244, 63, 94, 0.35); }
+    .pw-verdict.bad h3 { color: #fb7185; }
+    .pw-verdict.good { background: var(--safe-bg); border-color: rgba(16, 185, 129, 0.35); }
+    .pw-verdict.good h3 { color: #34d399; }
+    .pw-note {
+      margin-top: 14px;
+      font-size: 12.5px;
+      color: var(--dim);
+      line-height: 1.6;
+    }
+    .pw-note strong { color: var(--muted); }
+
+
+    /* Générateur */
+    .gen-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .gen-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .gen-field select {
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font: inherit;
+      font-size: 14px;
+    }
+    .gen-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+    .gen-check input { width: 18px; height: 18px; accent-color: var(--accent); }
+    .gen-output {
+      display: grid;
+      place-items: center;
+      min-height: 68px;
+      padding: 18px;
+      border-radius: 12px;
+      border: 1px dashed var(--border-soft);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(1rem, 2.6vw, 1.2rem);
+      text-align: center;
+      overflow-wrap: anywhere;
+      user-select: all;
+    }
+    .gen-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .strength {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .strength.ok { background: var(--warning-bg); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
+    .strength.good { background: rgba(56, 189, 248, 0.12); color: var(--accent); border: 1px solid var(--border-soft); }
+    .strength.strong { background: var(--safe-bg); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
+    .gen-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+    .gen-actions .btn-secondary { min-height: 44px; }
+
+
+    /* Comparatif et rappel pédagogique */
+    .compare {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .compare-card {
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+    .compare-card.weak { border-color: rgba(244, 63, 94, 0.3); }
+    .compare-card.strong { border-color: rgba(16, 185, 129, 0.3); }
+    .compare-card strong {
+      display: block;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .compare-card code {
+      display: block;
+      margin: 8px 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13.5px;
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+    .compare-card span { font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+    .pw-tips {
+      margin-top: 16px;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .pw-tips li + li { margin-top: 6px; }
+
+
+    .pw-callout {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      max-width: 760px;
+      margin: 0 auto 28px;
+      padding: 20px 24px;
+      border-radius: 14px;
+      border: 1px solid var(--border-soft);
+      background: rgba(56, 189, 248, 0.06);
+    }
+    .pw-callout h3 {
+      font-size: 15.5px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .pw-callout p { font-size: 13.5px; color: var(--muted); }
+    .pw-callout code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      color: var(--accent);
+    }
+    .pw-callout .btn-secondary { margin-left: auto; min-height: 44px; }
+
+
+    .breach-meta {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.01em;
+    }
+
+
     /* Footer */
     footer {
       border-top: 1px solid rgba(255, 255, 255, 0.06);
@@ -640,7 +922,7 @@
     .report-actions { display: flex; gap: 10px; flex-wrap: wrap; }
     @media (max-width: 640px) {
       .topbar-inner { padding: 12px 16px; }
-      .nav-links { gap: 14px; font-size: 13px; }
+      .nav-links { gap: 12px; font-size: 12.5px; }
       main { padding: 36px 16px 28px; }
       .hero { margin-bottom: 28px; }
       .hero h1 { font-size: 1.85rem; }
@@ -657,6 +939,18 @@
       .tips-grid { grid-template-columns: 1fr; }
       .section { margin-top: 48px; padding-top: 40px; }
       footer .links { flex-direction: column; gap: 10px; }
+      .brand div { display: none; }
+      .tabs { max-width: 100%; }
+      .pw-card { padding: 18px; }
+      .pw-form { flex-direction: column; }
+      .pw-input-shell { flex: 0 0 auto; }
+      .pw-form .btn-audit { width: 100%; }
+      .gen-controls { flex-direction: column; align-items: stretch; }
+      .gen-field, .gen-field select { width: 100%; }
+      .gen-check { justify-content: flex-start; }
+      .gen-actions .btn-secondary { flex: 1 1 100%; }
+      .pw-callout { padding: 18px; }
+      .pw-callout .btn-secondary { margin-left: 0; width: 100%; }
     }
   </style>
 </head>
@@ -670,7 +964,8 @@
         <div>Kadohack12</div>
       </a>
       <div class="nav-links">
-        <a href="#audit">Audit</a>
+        <a href="#audit" data-open-tab="email">E-mail</a>
+        <a href="#audit" data-open-tab="password">Mot de passe</a>
         <a href="#conseils">Conseils</a>
         <a href="mailto:kadohack12@proton.me">Contact</a>
       </div>
@@ -684,10 +979,18 @@
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         Outil gratuit de sensibilisation • Purple Team
       </div>
-      <h1>Votre e-mail apparaît-il dans une fuite de données ?</h1>
-      <p>Vérifiez en quelques secondes si vos identifiants ont été exposés dans des violations publiques ou des logs d'infostealers, puis suivez le plan d'action pour sécuriser vos comptes.</p>
+      <h1>Vos identifiants ont-ils fuité ?</h1>
+      <p>Vérifiez une adresse e-mail dans les fuites publiques, ou un mot de passe sans jamais le transmettre : le secret reste sur votre appareil.</p>
 
 
+      <div class="tabs" role="tablist" aria-label="Type de vérification">
+        <button type="button" class="tab is-active" id="tab-email" role="tab" aria-selected="true" aria-controls="panel-email" data-tab="email">E-mail</button>
+        <button type="button" class="tab" id="tab-password" role="tab" aria-selected="false" aria-controls="panel-password" data-tab="password" tabindex="-1">Mot de passe</button>
+      </div>
+    </section>
+
+
+    <section class="tab-panel" id="panel-email" data-panel="email" role="tabpanel" aria-labelledby="tab-email">
       <form class="search-shell" onsubmit="event.preventDefault(); startAnalysis();">
         <span class="search-icon">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
@@ -701,11 +1004,98 @@
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
         Aucun mot de passe n'est affiché ni stocké. Vérification via registre public.
       </div>
+
+
+      <div id="errorZone"></div>
+      <section id="resultsSection"></section>
     </section>
 
 
-    <div id="errorZone"></div>
-    <section id="resultsSection"></section>
+    <section class="tab-panel" id="panel-password" data-panel="password" role="tabpanel" aria-labelledby="tab-password" hidden>
+      <div class="pw-card">
+        <h2>Un mot de passe a-t-il fuité ?</h2>
+        <p class="pw-lead">Vérification dans Pwned Passwords en <strong>k-anonymat</strong> : le mot de passe reste sur votre appareil, seule une empreinte partielle est envoyée.</p>
+
+        <form class="pw-form" id="pwForm" novalidate>
+          <div class="pw-input-shell">
+            <input type="password" id="pwInput" placeholder="Saisissez un mot de passe" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="pwKAnon">
+            <button type="button" class="pw-eye" id="pwToggle" aria-label="Afficher le mot de passe" aria-pressed="false">
+              <svg id="pwEyeShow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg id="pwEyeHide" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M10.7 5.1A10.9 10.9 0 0 1 12 5c6.4 0 10 7 10 7a18.6 18.6 0 0 1-3.2 4.2"/><path d="M6.6 6.6A18.6 18.6 0 0 0 2 12s3.6 7 10 7a10.9 10.9 0 0 0 4.4-.9"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="m2 2 20 20"/></svg>
+            </button>
+          </div>
+          <button type="submit" class="btn-audit" id="pwCheckBtn">Vérifier</button>
+        </form>
+
+        <div id="pwError"></div>
+        <div id="pwResult" class="pw-result" aria-live="polite"></div>
+
+        <p class="pw-note" id="pwKAnon">
+          <strong>K-anonymat :</strong> votre navigateur calcule l'empreinte SHA-1 du mot de passe, n'envoie que ses <strong>5 premiers caractères</strong> à <code>api.pwnedpasswords.com</code> (des centaines de milliers de correspondances possibles) et compare la fin de l'empreinte localement. Le mot de passe lui-même ne quitte jamais votre appareil et n'est ni stocké ni journalisé.
+        </p>
+      </div>
+
+
+      <div class="pw-card" id="generateur">
+        <h2>Générateur de phrase de passe</h2>
+        <p class="pw-lead">Des mots français simples, tirés au hasard par votre navigateur avec <code>crypto.getRandomValues</code> et rejet des valeurs biaisées. Rien n'est envoyé nulle part.</p>
+
+        <div class="gen-controls">
+          <label class="gen-field" for="genWords">Nombre de mots
+            <select id="genWords">
+              <option value="4">4 mots</option>
+              <option value="5" selected>5 mots</option>
+              <option value="6">6 mots</option>
+            </select>
+          </label>
+          <label class="gen-field" for="genSep">Séparateur
+            <select id="genSep">
+              <option value="-" selected>Tiret ( - )</option>
+              <option value=" ">Espace</option>
+              <option value=".">Point ( . )</option>
+            </select>
+          </label>
+          <label class="gen-check"><input type="checkbox" id="genCaps"> Majuscules</label>
+          <label class="gen-check"><input type="checkbox" id="genNumber"> Ajouter un nombre</label>
+        </div>
+
+        <output class="gen-output" id="genOutput" aria-live="polite">—</output>
+        <div class="gen-meta">
+          <span id="genEntropy">— bits d'entropie</span>
+          <span class="strength ok" id="genStrength">Correct</span>
+        </div>
+        <div class="gen-actions">
+          <button type="button" class="btn-secondary" id="genAgain">Générer une autre phrase</button>
+          <button type="button" class="btn-secondary" id="genCopy">Copier</button>
+        </div>
+        <p class="pw-note">Seuls le nombre de mots et le nombre aléatoire comptent dans l'entropie. Le séparateur et les majuscules compliquent l'attaque par dictionnaire mais n'ajoutent aucun bit : ils sont déterministes.</p>
+      </div>
+
+
+      <div class="pw-card">
+        <h2>Créer une phrase de passe solide</h2>
+        <p class="pw-lead">Plusieurs mots sans lien logique : plus solide et plus facile à retenir qu'un mot court suivi d'une année.</p>
+
+        <div class="compare">
+          <div class="compare-card weak">
+            <strong>À éviter</strong>
+            <code>Lucas2019!</code>
+            <span>Prénom + année + symbole : les outils de cassage testent exactement ces combinaisons, souvent en quelques minutes.</span>
+          </div>
+          <div class="compare-card strong">
+            <strong>Recommandé</strong>
+            <code>theatre-aider-village-vallee-joli</code>
+            <span>Cinq mots tirés au hasard : ~43 bits d'entropie, hors de portée d'une attaque par dictionnaire, et encore lisible.</span>
+          </div>
+        </div>
+
+        <ul class="pw-tips">
+          <li>Un mot de passe unique par service, jamais réutilisé ailleurs.</li>
+          <li>Toujours l'enregistrer dans un gestionnaire (Bitwarden, KeePassXC, Proton Pass) plutôt que de compter sur sa mémoire.</li>
+          <li>Activer la 2FA : même un mot de passe fuité ne suffit alors plus à ouvrir le compte.</li>
+        </ul>
+      </div>
+    </section>
 
 
     <!-- Section Conseils de sécurité -->
@@ -713,6 +1103,15 @@
       <div class="section-head">
         <h2>Comment sécuriser vos comptes</h2>
         <p>Cochez chaque étape au fur et à mesure. Si une fuite de type <strong>Stealer Logs</strong> est détectée, commencez impérativement par l'étape 1.</p>
+      </div>
+
+
+      <div class="pw-callout">
+        <div>
+          <h3>Phrases de passe : le réflexe le plus rentable</h3>
+          <p>Cinq mots sans lien logique, générés au hasard, valent mieux qu'un mot court suivi d'une année. Générez-en une et enregistrez-la dans votre gestionnaire.</p>
+        </div>
+        <button type="button" class="btn-secondary" data-open-password>Générer une phrase de passe</button>
       </div>
 
 
@@ -840,7 +1239,11 @@
       user: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
       globe: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>',
       phone: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>',
-      info: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>'
+      info: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>',
+      pin: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>',
+      calendar: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>',
+      building: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M12 6h.01"/><path d="M16 6h.01"/><path d="M8 10h.01"/><path d="M12 10h.01"/><path d="M16 10h.01"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/></svg>',
+      link: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>'
     };
 
 
@@ -849,12 +1252,37 @@
       email: { label: 'Adresse e-mail', icon: ICONS.mail },
       username: { label: 'Nom d’utilisateur', icon: ICONS.user },
       login: { label: 'Identifiant', icon: ICONS.user },
-      origin: { label: 'Site / URL d’origine', icon: ICONS.globe },
-      phone: { label: 'Numéro de téléphone', icon: ICONS.phone },
-      ip: { label: 'Adresse IP', icon: ICONS.globe },
+      name: { label: 'Nom complet', icon: ICONS.user },
       first_name: { label: 'Prénom', icon: ICONS.user },
       last_name: { label: 'Nom', icon: ICONS.user },
-      name: { label: 'Nom complet', icon: ICONS.user }
+      middle_name: { label: 'Deuxième prénom', icon: ICONS.user },
+      phone: { label: 'Numéro de téléphone', icon: ICONS.phone },
+      ip: { label: 'Adresse IP', icon: ICONS.globe },
+      ip1: { label: 'Adresse IP', icon: ICONS.globe },
+      ip2: { label: 'Adresse IP secondaire', icon: ICONS.globe },
+      address: { label: 'Adresse postale', icon: ICONS.pin },
+      city: { label: 'Ville', icon: ICONS.pin },
+      state: { label: 'Région / État', icon: ICONS.pin },
+      province: { label: 'Province', icon: ICONS.pin },
+      region: { label: 'Région', icon: ICONS.pin },
+      district: { label: 'District', icon: ICONS.pin },
+      street: { label: 'Rue', icon: ICONS.pin },
+      street_no: { label: 'Numéro de rue', icon: ICONS.pin },
+      zip: { label: 'Code postal', icon: ICONS.pin },
+      country: { label: 'Pays', icon: ICONS.globe },
+      dob: { label: 'Date de naissance', icon: ICONS.calendar },
+      birthdate: { label: 'Date de naissance', icon: ICONS.calendar },
+      ssn: { label: 'Numéro de sécurité sociale', icon: ICONS.info },
+      gender: { label: 'Genre', icon: ICONS.info },
+      company: { label: 'Entreprise', icon: ICONS.building },
+      company_name: { label: 'Entreprise', icon: ICONS.building },
+      domain: { label: 'Domaine', icon: ICONS.link },
+      url: { label: 'URL', icon: ICONS.link },
+      origin: { label: 'Site / URL d’origine', icon: ICONS.globe },
+      hash: { label: 'Empreinte (hash)', icon: ICONS.key },
+      salt: { label: 'Sel cryptographique', icon: ICONS.key },
+      user_id: { label: 'Identifiant interne', icon: ICONS.user },
+      profile_name: { label: 'Nom de profil', icon: ICONS.user }
     };
 
 
@@ -978,9 +1406,15 @@
         const exposedFieldsHtml = formatFields(data.fields);
 
 
-        const cardsHtml = sources.map(s => {
+        const cardsHtml = sources.map((s, index) => {
           const info = describeSource(s.name);
-          const dateLabel = s.date && String(s.date).trim() ? escapeHtml(s.date) : 'Date non publiée';
+          const hibp = s.hibp && typeof s.hibp === 'object' ? s.hibp : null;
+          const dateValue = hibp && hibp.breachDate ? hibp.breachDate : s.date;
+          const dateLabel = dateValue && String(dateValue).trim() ? escapeHtml(dateValue) : 'Date non publiée';
+          const metaHtml = hibp ? `<div class="breach-meta" data-meta="${index}"></div>` : '';
+          const descHtml = hibp && hibp.description
+            ? `<p class="breach-desc" data-desc="${index}"></p>`
+            : `<p class="breach-desc">${info.desc}</p>`;
           return `
             <article class="breach-card">
               <div class="breach-head">
@@ -996,9 +1430,8 @@
                 <span class="date-badge">${dateLabel}</span>
               </div>
 
-
-              <p class="breach-desc">${info.desc}</p>
-
+              ${metaHtml}
+              ${descHtml}
 
               <div class="exposed-block">
                 <div class="exposed-label">Données signalées comme exposées</div>
@@ -1057,6 +1490,7 @@
           </div>`;
 
 
+        fillHibpDetails(resultsSection, sources);
         resultsSection.style.display = 'block';
         resultsSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 
@@ -1067,6 +1501,48 @@
         btn.disabled = false;
         btn.textContent = 'Auditer';
       }
+    }
+
+
+    // HIBP text is plain text from the Worker: assigned with textContent so it
+    // can never be interpreted as markup.
+    function fillHibpDetails(root, sources) {
+      root.querySelectorAll('[data-meta]').forEach(el => {
+        const hibp = sources[Number(el.dataset.meta)] && sources[Number(el.dataset.meta)].hibp;
+        if (!hibp) return;
+        const parts = [];
+        if (hibp.pwnCount > 0) parts.push(`${formatPwnCount(hibp.pwnCount)} comptes touchés`);
+        if (hibp.isVerified) parts.push('fuite vérifiée');
+        el.textContent = parts.join(' • ');
+      });
+
+      root.querySelectorAll('[data-desc]').forEach(el => {
+        const source = sources[Number(el.dataset.desc)];
+        const text = source && source.hibp && source.hibp.description;
+        if (text) el.textContent = text;
+        else el.remove();
+      });
+    }
+
+
+    function formatPwnCount(value) {
+      const tools = window.BreachPasswordTools;
+      return tools && typeof tools.formatCountFr === 'function' ? tools.formatCountFr(value) : '';
+    }
+
+
+    function showTab(name) {
+      document.querySelectorAll('.tab').forEach(tab => {
+        const active = tab.dataset.tab === name;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        tab.tabIndex = active ? 0 : -1;
+      });
+
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        const active = panel.dataset.panel === name;
+        panel.hidden = !active;
+      });
     }
 
 
@@ -1101,6 +1577,201 @@
       document.body.appendChild(a); a.click();
       document.body.removeChild(a); URL.revokeObjectURL(a.href);
     }
+
+    function initTabs() {
+      const tabs = [...document.querySelectorAll('.tab')];
+
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => showTab(tab.dataset.tab));
+        tab.addEventListener('keydown', (event) => {
+          if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+          event.preventDefault();
+          const step = event.key === 'ArrowRight' ? 1 : tabs.length - 1;
+          const next = tabs[(index + step) % tabs.length];
+          showTab(next.dataset.tab);
+          next.focus();
+        });
+      });
+
+      document.querySelectorAll('[data-open-tab]').forEach(link => {
+        link.addEventListener('click', () => showTab(link.dataset.openTab));
+      });
+
+      document.querySelectorAll('[data-open-password]').forEach(button => {
+        button.addEventListener('click', () => {
+          showTab('password');
+          const panel = document.getElementById('panel-password');
+          if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      showTab('email');
+    }
+
+
+    initTabs();
+
+  </script>
+
+  <script type="module">
+    import { pwnedCount, generatePassphrase, entropyBits, strengthFor, formatCountFr } from './app/password-tools.js';
+
+    window.BreachPasswordTools = { formatCountFr };
+
+    const form = document.getElementById('pwForm');
+    const input = document.getElementById('pwInput');
+    const toggle = document.getElementById('pwToggle');
+    const eyeShow = document.getElementById('pwEyeShow');
+    const eyeHide = document.getElementById('pwEyeHide');
+    const checkBtn = document.getElementById('pwCheckBtn');
+    const resultZone = document.getElementById('pwResult');
+    const errorZone = document.getElementById('pwError');
+
+    const genWords = document.getElementById('genWords');
+    const genSep = document.getElementById('genSep');
+    const genCaps = document.getElementById('genCaps');
+    const genNumber = document.getElementById('genNumber');
+    const genOutput = document.getElementById('genOutput');
+    const genEntropy = document.getElementById('genEntropy');
+    const genStrength = document.getElementById('genStrength');
+    const genAgain = document.getElementById('genAgain');
+    const genCopy = document.getElementById('genCopy');
+
+    function clear(node) {
+      while (node && node.firstChild) node.removeChild(node.firstChild);
+    }
+
+    function notice(message) {
+      const box = document.createElement('div');
+      box.className = 'error-box';
+      box.textContent = message;
+      return box;
+    }
+
+    toggle.addEventListener('click', () => {
+      const reveal = input.type === 'password';
+      input.type = reveal ? 'text' : 'password';
+      eyeShow.hidden = reveal;
+      eyeHide.hidden = !reveal;
+      toggle.classList.toggle('is-on', reveal);
+      toggle.setAttribute('aria-pressed', String(reveal));
+      toggle.setAttribute('aria-label', reveal ? 'Masquer le mot de passe' : 'Afficher le mot de passe');
+      input.focus();
+    });
+
+    // Everything below is built with textContent: no markup is ever injected.
+    function showVerdict(count, length) {
+      clear(resultZone);
+
+      const box = document.createElement('div');
+      box.className = `pw-verdict ${count > 0 ? 'bad' : 'good'}`;
+
+      const title = document.createElement('h3');
+      title.textContent = count > 0 ? 'Mot de passe compromis' : 'Non trouvé dans Pwned Passwords';
+
+      const detail = document.createElement('p');
+      if (count > 0) {
+        detail.textContent = `Vu ${count.toLocaleString('fr-FR')} fois dans des fuites publiques. Changez-le partout où il est utilisé, puis activez la 2FA.`;
+      } else if (length < 12) {
+        detail.textContent = `Cette empreinte n'apparaît pas dans la base, mais ${length} caractères restent vulnérables à une attaque par force brute : un mot de passe non fuité n'est pas forcément solide.`;
+      } else {
+        detail.textContent = 'Cette empreinte n\'apparaît pas dans la base. Vérifiez tout de même qu\'il est unique et enregistré dans un gestionnaire.';
+      }
+
+      box.append(title, detail);
+
+      if (count === 0 && length < 12) {
+        const hint = document.createElement('p');
+        hint.textContent = 'Astuce : une phrase de 4 à 6 mots sans lien logique résiste bien mieux. Le générateur ci-dessous en produit une localement.';
+        box.append(hint);
+      }
+
+      resultZone.append(box);
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      clear(errorZone);
+      clear(resultZone);
+
+      const password = input.value;
+      if (!password) {
+        errorZone.append(notice('Saisissez un mot de passe à vérifier.'));
+        return;
+      }
+
+      const label = checkBtn.textContent;
+      checkBtn.disabled = true;
+      checkBtn.textContent = 'Vérification…';
+
+      try {
+        const { count } = await pwnedCount(password);
+        showVerdict(count, password.length);
+      } catch (error) {
+        errorZone.append(notice('Vérification impossible pour le moment : service injoignable ou requête bloquée. Réessayez dans un instant.'));
+      } finally {
+        checkBtn.disabled = false;
+        checkBtn.textContent = label;
+      }
+    });
+
+    function currentOptions() {
+      return {
+        wordCount: Number(genWords.value),
+        separator: genSep.value,
+        capitalize: genCaps.checked,
+        addNumber: genNumber.checked,
+      };
+    }
+
+    function regenerate() {
+      const options = currentOptions();
+      const bits = entropyBits(options);
+      const strength = strengthFor(bits);
+
+      genOutput.textContent = generatePassphrase(options);
+      genEntropy.textContent = `${bits.toFixed(1).replace('.', ',')} bits d'entropie`;
+      genStrength.textContent = strength.label;
+      genStrength.className = `strength ${strength.level}`;
+    }
+
+    function copyFallback(text, done) {
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.append(area);
+      area.select();
+      try { document.execCommand('copy'); } catch (error) {}
+      area.remove();
+      done();
+    }
+
+    genCopy.addEventListener('click', async () => {
+      const phrase = genOutput.textContent || '';
+      if (!phrase || phrase === '—') return;
+
+      const done = () => {
+        genCopy.textContent = 'Copié !';
+        setTimeout(() => { genCopy.textContent = 'Copier'; }, 2500);
+      };
+
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(phrase);
+          done();
+        } else {
+          copyFallback(phrase, done);
+        }
+      } catch (error) {
+        copyFallback(phrase, done);
+      }
+    });
+
+    [genWords, genSep, genCaps, genNumber].forEach(control => control.addEventListener('change', regenerate));
+    genAgain.addEventListener('click', regenerate);
+
+    regenerate();
   </script>
 </body>
 </html>

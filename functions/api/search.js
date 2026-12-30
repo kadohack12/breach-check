@@ -8,8 +8,14 @@ const PUBLIC_MIN_INTERVAL_MS = 1_100;
 const MAX_QUEUE_WAIT_MS = 3_000;
 const MAX_SOURCES = 30;
 const UPSTREAM_TIMEOUT_MS = 10_000;
+const HIBP_BREACH_ENDPOINT = 'https://haveibeenpwned.com/api/v3/breach/';
+const HIBP_USER_AGENT = 'Kadohack12-BreachCheck/2.0';
+const HIBP_MAX_SOURCES = 5;
+const HIBP_TIMEOUT_MS = 1_500;
+const HIBP_BUDGET_MS = 2_500;
+const HIBP_CACHE_TTL_SECONDS = 86_400;
 
-// Best effort only: Pages isolates do not share memory, so this throttles
+// Best effort only: Worker isolates do not share memory, so this throttles
 // bursts that hit the same instance, not a determined attacker.
 const hits = new Map();
 let nextUpstreamSlot = 0;
@@ -103,6 +109,133 @@ function normalizeResult(body) {
     fields: normalizeFields(body.fields),
     sources,
   };
+}
+
+// HIBP descriptions are HTML: tags are stripped and the few entities HIBP uses
+// are decoded so the text can be rendered with textContent (never innerHTML).
+export function htmlToText(html) {
+  if (typeof html !== 'string' || !html) return '';
+
+  const text = html
+    .replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/<br\s*\/?>/gi, ' ')
+    .replace(/<\/(p|div|li|ul|ol|h[1-6])>/gi, ' ')
+    .replace(/<[^>]*>/g, '')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#0?39;|&apos;/gi, "'")
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  return truncate(text, 599);
+}
+
+// Cut on a sentence or word boundary so the card never stops mid-word.
+function truncate(text, max) {
+  if (text.length <= max) return text;
+
+  const slice = text.slice(0, max);
+  const sentence = slice.lastIndexOf('. ');
+  if (sentence > max * 0.6) return slice.slice(0, sentence + 1).trim();
+
+  const word = slice.lastIndexOf(' ');
+  return `${(word > max * 0.6 ? slice.slice(0, word) : slice).trim()}…`;
+}
+
+// Only these five fields leave the Worker: no domain, no data classes, no
+// account list, nothing that could be injected into the page.
+export function safeBreach(data) {
+  if (!data || typeof data !== 'object') return null;
+
+  const title = typeof data.Title === 'string' ? data.Title.trim().slice(0, 120) : '';
+  if (!title) return null;
+
+  return {
+    title,
+    breachDate: typeof data.BreachDate === 'string' ? data.BreachDate.slice(0, 10) : '',
+    pwnCount: Number.isFinite(data.PwnCount) ? data.PwnCount : 0,
+    description: htmlToText(data.Description),
+    isVerified: data.IsVerified === true,
+  };
+}
+
+// "Twitter.com (scraping data)" -> ["twitter", "twitter.com"] : HIBP indexes
+// breaches by name, usually without the domain suffix.
+function hibpSlugs(name) {
+  const base = String(name || '').replace(/\([^)]*\)/g, ' ').trim();
+  const withoutTld = base.replace(/\.(com|net|org|io|co|fr|de|ru|uk|info|me|app|xyz|tv)$/i, '');
+  const slugs = [];
+
+  for (const value of [withoutTld, base]) {
+    const slug = value.toLowerCase().replace(/[^a-z0-9._-]+/g, '');
+    if (slug && !slugs.includes(slug)) slugs.push(slug);
+  }
+
+  return slugs.slice(0, 2);
+}
+
+async function lookupHibpBreach(slug, cache) {
+  const key = `https://breach-check.internal/hibp/v1/${slug}`;
+
+  if (cache) {
+    const hit = await cache.match(key);
+    if (hit) return (await hit.json()).breach ?? null;
+  }
+
+  let breach = null;
+  let cacheable = false;
+
+  try {
+    const response = await fetch(`${HIBP_BREACH_ENDPOINT}${encodeURIComponent(slug)}`, {
+      headers: { Accept: 'application/json', 'User-Agent': HIBP_USER_AGENT },
+      signal: AbortSignal.timeout(HIBP_TIMEOUT_MS),
+    });
+
+    if (response.ok) {
+      breach = safeBreach(await response.json());
+      cacheable = true;
+    } else if (response.status === 404) {
+      cacheable = true;
+    }
+  } catch (error) {
+    console.error('hibp lookup failed', slug, error.name);
+  }
+
+  if (cache && cacheable) {
+    await cache.put(
+      key,
+      new Response(JSON.stringify({ breach }), {
+        headers: { 'Content-Type': 'application/json', 'Cache-Control': `max-age=${HIBP_CACHE_TTL_SECONDS}` },
+      }),
+    );
+  }
+
+  return breach;
+}
+
+// Best effort: any HIBP problem (404, timeout, rate limit) leaves the source
+// untouched so the page falls back to its generic description.
+async function enrichWithHibp(result, cache) {
+  if (!result.sources.length) return result;
+
+  const deadline = Date.now() + HIBP_BUDGET_MS;
+  const targets = result.sources.slice(0, HIBP_MAX_SOURCES);
+
+  const enriched = await Promise.all(
+    targets.map(async (source) => {
+      for (const slug of hibpSlugs(source.name)) {
+        if (Date.now() > deadline) break;
+        const breach = await lookupHibpBreach(slug, cache);
+        if (breach) return { ...source, hibp: breach };
+      }
+      return source;
+    }),
+  );
+
+  return { ...result, sources: [...enriched, ...result.sources.slice(HIBP_MAX_SOURCES)] };
 }
 
 function upstreamError(message, status) {
@@ -209,7 +342,11 @@ export async function onRequestGet({ request, env }) {
       result = await queryPublicApi(email);
     }
 
-    const payload = { success: true, mode, ...result };
+    const enriched = await enrichWithHibp(result, cache).catch((error) => {
+      console.error('hibp enrichment skipped', error.name);
+      return result;
+    });
+    const payload = { success: true, mode, ...enriched };
 
     if (cache) {
       const stored = new Response(JSON.stringify(payload), {
