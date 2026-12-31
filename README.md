@@ -10,7 +10,7 @@ Gratuit, sans inscription, sans traqueur — et le mot de passe testé ne quitte
 [![CI](https://github.com/kadohack12/breach-check/actions/workflows/ci.yml/badge.svg)](https://github.com/kadohack12/breach-check/actions/workflows/ci.yml)
 [![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers%20%2B%20Static%20Assets-f38020?style=flat-square&logo=cloudflare&logoColor=white)](https://developers.cloudflare.com/workers/static-assets/)
 [![Zéro dépendance](https://img.shields.io/badge/front-z%C3%A9ro%20d%C3%A9pendance-10b981?style=flat-square)](public/index.html)
-[![Licence MIT](https://img.shields.io/badge/licence-MIT-10b981?style=flat-square)](LICENSE)
+[![Licence](https://img.shields.io/badge/licence-GPL--3.0%20OR%20Apache--2.0-10b981?style=flat-square)](LICENSING.md)
 
 [![Aperçu de l'interface](docs/screenshots/accueil-desktop.jpg)](https://breach-check.tresorsorkad.workers.dev/)
 
@@ -38,7 +38,7 @@ l'adresse recherchée ni un résultat : seule l'URL d'accueil est partagée.
 > test a password against Pwned Passwords with full k-anonymity: only the first 5
 > characters of the SHA-1 hash leave the browser. Static front end served by a Cloudflare
 > Worker, zero front-end dependency, no account, no analytics, no cookies. French UI,
-> MIT licensed, self-hostable in one command.
+> Dual-licensed GPL-3.0-or-later OR Apache-2.0, self-hostable in one command.
 
 ## Aperçus
 
@@ -90,6 +90,10 @@ public/favicon.svg            icône d'onglet
 public/_headers               en-têtes de sécurité des assets statiques
 tests/*.test.mjs              tests Node (node:test)
 wrangler.toml                 Worker breach-check + [assets] directory = ./public
+LICENSE                       texte integral de la GNU GPL v3 (licence principale)
+LICENSE-APACHE                texte integral de l Apache License 2.0
+LICENSING.md                  double licence, au choix GPL-3.0-or-later ou Apache-2.0
+NOTICE                        attribution et copyright (convention Apache)
 ```
 
 Le site est un **Worker avec Static Assets** (pas un projet Pages) : `src/index.js`
@@ -253,7 +257,24 @@ rate-limit. Lancer `node --test 'tests/*.test.mjs'` avant de proposer une modifi
 
 ## Licence et contact
 
-Code sous licence [MIT](LICENSE) — réutilisable et auto-hébergeable librement.
+Copyright (c) 2026 kadohack12.
+
+Le code est distribué sous **double licence** : vous choisissez, à l'usage ou à la
+redistribution, l'une ou l'autre de ces deux licences.
+
+| Licence | Texte | Pourquoi la choisir |
+| --- | --- | --- |
+| **GPL-3.0-or-later** | [LICENSE](LICENSE) | Toute version dérivée distribuée reste libre : le code ne peut pas être rebasculé en propriétaire. |
+| **Apache-2.0** | [LICENSE-APACHE](LICENSE-APACHE) | Permissive, compatible avec la plupart des projets d'entreprise, avec une concession de brevet explicite. |
+
+Identifiant SPDX de l'ensemble : `GPL-3.0-or-later OR Apache-2.0`. Le fichier
+[LICENSING.md](LICENSING.md) reprend cette double licence, [NOTICE](NOTICE) porte l'attribution
+demandée par Apache, et les fichiers source commencent par l'en-tête
+`SPDX-License-Identifier: GPL-3.0-or-later OR Apache-2.0`.
+
+Le logiciel est fourni « en l'état », sans garantie. Les données affichées proviennent de
+services tiers (LeakCheck, Have I Been Pwned, Pwned Passwords) et restent soumises à leurs
+propres conditions d'utilisation.
 
 Projet de sensibilisation de [kadohack12](https://github.com/kadohack12) — Purple Team,
 Reverse & Ethical Hacking.

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-or-later OR Apache-2.0
+// Copyright (c) 2026 kadohack12
+
 const PUBLIC_ENDPOINT = 'https://leakcheck.io/api/public';
 const PRO_ENDPOINT = 'https://leakcheck.io/api/v2/query/';
 const EMAIL_PATTERN = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-or-later OR Apache-2.0
+// Copyright (c) 2026 kadohack12
+
 // Logique pure (aucun accès au DOM) : testable sous Node et utilisable telle
 // quelle dans la page. Le mot de passe ne sort jamais de l'appareil : seule
 // l'empreinte SHA-1 tronquée à 5 caractères est envoyée à Pwned Passwords.

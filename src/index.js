@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-or-later OR Apache-2.0
+// Copyright (c) 2026 kadohack12
+
 import { onRequestGet as searchHandler } from '../functions/api/search.js';
 
 const API_PATH = '/api/search';

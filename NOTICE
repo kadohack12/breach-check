@@ -1,0 +1,11 @@
+breach-check
+Copyright (c) 2026 kadohack12 <kadohack12@proton.me>
+
+Ce produit inclut un logiciel développé par kadohack12 dans le cadre de
+travaux de sensibilisation Purple Team.
+
+Distribué sous double licence, au choix : GPL-3.0-or-later ou Apache-2.0.
+Voir LICENSE, LICENSE-GPL-3.0 et LICENSE-APACHE.
+
+Les jeux de données et API tiers utilisés (LeakCheck, Have I Been Pwned,
+Pwned Passwords) ne sont pas couverts par cette licence.
