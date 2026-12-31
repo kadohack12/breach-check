@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Kadohack12">
+  <defs>
+    <linearGradient id="accent" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7dd3fc"/>
+      <stop offset="1" stop-color="#0284c7"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#05080f"/>
+  <path d="M32 9.5 48.5 15v13.4c0 11.4-6.6 19.9-16.5 24.9-9.9-5-16.5-13.5-16.5-24.9V15z" fill="none" stroke="url(#accent)" stroke-width="3.6" stroke-linejoin="round"/>
+  <path d="M24.5 31.8 30 37.3l10-10.6" fill="none" stroke="url(#accent)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

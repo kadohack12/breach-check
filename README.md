@@ -12,6 +12,9 @@ Vérificateur de fuites de données pour la sensibilisation, en deux onglets :
 Aucun mot de passe n'est affiché, stocké ou transmis au navigateur : l'API ne renvoie que
 les noms des sources, leurs dates et la liste des champs exposés.
 
+L'outil se partage (LinkedIn, Facebook, WhatsApp, copie du lien) sans jamais transmettre
+l'adresse recherchée ni un résultat : seule l'URL d'accueil est partagée.
+
 ## Architecture
 
 ```
@@ -19,6 +22,8 @@ src/index.js                  Worker : route GET /api/search, sinon env.ASSETS.f
 functions/api/search.js       handler partagé (LeakCheck, cache, rate-limit, HIBP)
 public/index.html             interface (HTML + CSS + JS, zéro dépendance)
 public/app/password-tools.js  logique pure : SHA-1, k-anonymat, générateur, entropie
+public/og-image.png           aperçu social 1200 × 630
+public/favicon.svg            icône d'onglet
 public/_headers               en-têtes de sécurité des assets statiques
 tests/*.test.mjs              tests Node (node:test)
 wrangler.toml                 Worker breach-check + [assets] directory = ./public
@@ -30,6 +35,20 @@ réexporte `onRequestGet` de `functions/api/search.js` et délègue tout le rest
 par le Worker, le reste étant servi directement depuis `public/`.
 
 Le front appelle `api/search?email=…` en relatif, donc aucune URL à configurer.
+
+### URL de production
+
+Le site tourne sur **https://breach-check.tresorsorkad.workers.dev/**. Cette URL est écrite
+en dur dans `rel="canonical"`, `og:url`, `og:image` / `twitter:image` et les liens de
+partage statiques : les aperçus LinkedIn et Facebook pointent donc toujours vers l'adresse
+publique, même depuis une préversion.
+
+Pour changer de domaine, remplacer `https://breach-check.tresorsorkad.workers.dev` dans
+`public/index.html` ; `tests/worker.test.mjs` vérifie que les balises correspondent bien à
+cette constante et échoue sinon.
+
+Le Worker ne sert que `/api/*` (`run_worker_first = ["/api/*"]`), tout le reste passe par la
+couche d'assets. `/index.html` y est redirigé en 307 vers `/`.
 
 ## Déploiement
 
@@ -113,6 +132,13 @@ jamais mise en cache (seuls un succès ou un 404 le sont).
   jamais avec `innerHTML` : zéro surface XSS.
 - En-têtes `_headers` : CSP avec `connect-src 'self' https://api.pwnedpasswords.com`
   (rien d'autre ne peut être contacté), `nosniff`, `frame-ancestors 'none'`, HSTS.
+  `og-image.png` et `favicon.svg` sont servis par la couche d'assets avec leur type MIME
+  (`image/png`, `image/svg+xml`) et un cache d'une semaine.
+- Partage social : les boutons LinkedIn, Facebook et WhatsApp sont construits à
+  l'exécution depuis `location.origin`, avec `new URL('/', origin)` — un lien profond, une
+  ancre ou un `?email=…` ne peuvent donc jamais fuiter dans un partage. WhatsApp utilise
+  `https://wa.me/?text=` avec un message fixe suivi de l'URL d'accueil. Liens externes en
+  `target="_blank" rel="noopener noreferrer"`.
 
 ## Tests
 
@@ -126,6 +152,9 @@ node --test 'tests/*.test.mjs'
 - `tests/password-tools.test.mjs` : liste de mots, entropie, seuils de robustesse,
   générateur, rejet du biais modulo, SHA-1, parsing des réponses Pwned Passwords
   (padding à zéro ignoré), repli sans `Add-Padding`, formatage français des comptes.
+- `tests/worker.test.mjs` : balises sociales absolues sur l'URL de production, liens de
+  partage statiques, image sociale réellement en 1200 × 630, favicon dimensionné, routage
+  `/api/search` (slash final, 405 + `Allow`), racine et assets servis tels quels.
 
 ## Limites assumées
 

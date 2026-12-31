@@ -3,7 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>kadohack12 — Vérificateur de fuites & Conseils</title>
+  <title>Kadohack12 — Vérifiez si vos identifiants ont fuité</title>
+  <meta name="description" content="Outil gratuit et respectueux de la vie privée : audit d'e-mail, test de mot de passe en k-anonymat, fiches HIBP et conseils pratiques.">
+  <meta name="theme-color" content="#05080f">
+  <link rel="canonical" href="https://breach-check.tresorsorkad.workers.dev/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/og-image.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Kadohack12">
+  <meta property="og:title" content="Kadohack12 — Vérifiez si vos identifiants ont fuité">
+  <meta property="og:description" content="Outil gratuit et respectueux de la vie privée : audit d'e-mail, test de mot de passe en k-anonymat, fiches HIBP et conseils pratiques.">
+  <meta property="og:url" content="https://breach-check.tresorsorkad.workers.dev/">
+  <meta property="og:image" content="https://breach-check.tresorsorkad.workers.dev/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kadohack12 — Vos identifiants ont-ils fuité ? Audit e-mail et test de mot de passe en k-anonymat, 100 % gratuit.">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kadohack12 — Vérifiez si vos identifiants ont fuité">
+  <meta name="twitter:description" content="Outil gratuit et respectueux de la vie privée : audit d'e-mail, test de mot de passe en k-anonymat, fiches HIBP et conseils pratiques.">
+  <meta name="twitter:image" content="https://breach-check.tresorsorkad.workers.dev/og-image.png">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
@@ -874,6 +897,66 @@
       color: var(--dim);
       margin-top: 64px;
     }
+    /* Barre de partage */
+    .share {
+      max-width: 760px;
+      margin: 0 auto 24px;
+      padding: 16px 18px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .share-intro {
+      flex-basis: 100%;
+      text-align: center;
+    }
+    .share-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+    .share-lead {
+      max-width: 580px;
+      margin: 6px auto 2px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .share-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, color 0.2s;
+    }
+    .share-btn:hover { border-color: var(--border-soft); background: rgba(56, 189, 248, 0.08); }
+    .share-btn svg { color: var(--accent); flex-shrink: 0; }
+    .share-btn.is-done { border-color: rgba(16, 185, 129, 0.45); color: var(--safe); }
+    .share-btn.is-done svg { color: var(--safe); }
+    .share-note {
+      flex-basis: 100%;
+      margin-top: 2px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--dim);
+    }
     footer .links {
       display: flex;
       justify-content: center;
@@ -940,6 +1023,7 @@
       .section { margin-top: 48px; padding-top: 40px; }
       footer .links { flex-direction: column; gap: 10px; }
       .brand div { display: none; }
+      .share { padding: 16px 14px; }
       .tabs { max-width: 100%; }
       .pw-card { padding: 18px; }
       .pw-form { flex-direction: column; }
@@ -1217,12 +1301,36 @@
 
 
   <footer>
+    <div class="share">
+      <div class="share-intro">
+        <h2 class="share-title">Protégez aussi vos proches</h2>
+        <p class="share-lead">Beaucoup de gens ignorent que leurs identifiants ont fuité. Un partage peut leur éviter un piratage — gratuit, sans compte et 100 % privé.</p>
+      </div>
+      <a class="share-btn" id="shareLinkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https://breach-check.tresorsorkad.workers.dev/" target="_blank" rel="noopener noreferrer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM10 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C21.1 8.65 22 11 22 14.1V21h-4v-6.1c0-1.45-.03-3.32-2.02-3.32-2.03 0-2.34 1.58-2.34 3.21V21h-4z"/></svg>
+        <span>LinkedIn</span>
+      </a>
+      <a class="share-btn" id="shareFacebook" href="https://www.facebook.com/sharer/sharer.php?u=https://breach-check.tresorsorkad.workers.dev/" target="_blank" rel="noopener noreferrer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06C2 17.08 5.66 21.25 10.44 22v-7.03H7.9v-2.91h2.54V9.85c0-2.51 1.49-3.9 3.77-3.9 1.09 0 2.23.2 2.23.2v2.46h-1.26c-1.24 0-1.63.78-1.63 1.57v1.88h2.78l-.45 2.91h-2.33V22C18.34 21.25 22 17.08 22 12.06z"/></svg>
+        <span>Facebook</span>
+      </a>
+      <a class="share-btn" id="shareWhatsapp" href="https://wa.me/?text=J'ai%20test%C3%A9%20si%20mon%20e-mail%20ou%20mon%20mot%20de%20passe%20avait%20fuit%C3%A9%20sur%20internet%E2%80%A6%20et%20franchement%2C%20v%C3%A9rifie%20aussi%20les%20tiens.%0A%0AC'est%20100%20%25%20gratuit%2C%20sans%20inscription%20et%20rien%20n'est%20enregistr%C3%A9%20%3A%0Ahttps%3A%2F%2Fbreach-check.tresorsorkad.workers.dev%2F%0A%0APense%20%C3%A0%20transf%C3%A9rer%20%C3%A0%20un%20proche%20ou%20dans%20un%20groupe%20%E2%80%94%20%C3%A7a%20peut%20%C3%A9viter%20un%20piratage." target="_blank" rel="noopener noreferrer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.87 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.34M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L0 24l6.31-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.42"/></svg>
+        <span>WhatsApp</span>
+      </a>
+      <button class="share-btn" type="button" id="shareCopy">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        <span>Copier le lien</span>
+      </button>
+      <p class="share-note">Seul le lien de l'outil est partagé : jamais l'adresse recherchée ni vos résultats.</p>
+    </div>
     <p>Projet de sensibilisation conçu par <strong style="color: var(--text);">kadohack12</strong> — Purple Team, Reverse & Ethical Hacking.</p>
     <div class="links">
-      <a href="https://github.com/kadohack12" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://tryhackme.com/p/Kadohack12" target="_blank" rel="noopener">TryHackMe</a>
-      <a href="https://haveibeenpwned.com" target="_blank" rel="noopener">Have I Been Pwned</a>
-      <a href="https://leakcheck.io" target="_blank" rel="noopener">Powered by LeakCheck</a>
+      <a href="https://github.com/kadohack12" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://tryhackme.com/p/Kadohack12" target="_blank" rel="noopener noreferrer">TryHackMe</a>
+      <a href="https://www.linkedin.com/in/kadohack12/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://haveibeenpwned.com" target="_blank" rel="noopener noreferrer">Have I Been Pwned</a>
+      <a href="https://leakcheck.io" target="_blank" rel="noopener noreferrer">Powered by LeakCheck</a>
       <a href="mailto:kadohack12@proton.me">kadohack12@proton.me</a>
     </div>
   </footer>
@@ -1610,6 +1718,58 @@
 
 
     initTabs();
+
+
+    function shareTargetUrl() {
+      return new URL('/', window.location.origin).href;
+    }
+
+    // Le partage ne porte que sur l'accueil : jamais l'e-mail saisi ni les resultats.
+    function initShare() {
+      const url = shareTargetUrl();
+      const linkedin = document.getElementById('shareLinkedin');
+      const facebook = document.getElementById('shareFacebook');
+      const whatsapp = document.getElementById('shareWhatsapp');
+
+      if (linkedin) linkedin.href = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
+      if (facebook) facebook.href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
+      if (whatsapp) {
+        const message = [
+          "J'ai testé si mon e-mail ou mon mot de passe avait fuité sur internet… et franchement, vérifie aussi les tiens.",
+          '',
+          "C'est 100 % gratuit, sans inscription et rien n'est enregistré :",
+          url,
+          '',
+          'Pense à transférer à un proche ou dans un groupe — ça peut éviter un piratage.',
+        ].join('\n');
+        whatsapp.href = `https://wa.me/?text=${encodeURIComponent(message)}`;
+      }
+
+      const copy = document.getElementById('shareCopy');
+      if (!copy) return;
+
+      const label = copy.querySelector('span');
+
+      copy.addEventListener('click', () => {
+        const done = () => {
+          copy.classList.add('is-done');
+          if (label) label.textContent = 'Copié !';
+          setTimeout(() => {
+            copy.classList.remove('is-done');
+            if (label) label.textContent = 'Copier le lien';
+          }, 2500);
+        };
+
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(url).then(done).catch(() => fallbackCopy(url, done));
+        } else {
+          fallbackCopy(url, done);
+        }
+      });
+    }
+
+
+    initShare();
 
   </script>
 
