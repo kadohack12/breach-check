@@ -1,10 +1,28 @@
+<div align="center">
+
 # breach-check
 
-Vérificateur de fuites de données pour la sensibilisation, en deux onglets :
+**Vérificateur de fuites de données : un e-mail a-t-il fuité ? Un mot de passe est-il compromis ?**
+
+Gratuit, sans inscription, sans traqueur — et le mot de passe testé ne quitte jamais l'appareil.
+
+[![Démo en ligne](https://img.shields.io/badge/d%C3%A9mo-breach--check.tresorsorkad.workers.dev-38bdf8?style=flat-square)](https://breach-check.tresorsorkad.workers.dev/)
+[![CI](https://github.com/kadohack12/breach-check/actions/workflows/ci.yml/badge.svg)](https://github.com/kadohack12/breach-check/actions/workflows/ci.yml)
+[![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers%20%2B%20Static%20Assets-f38020?style=flat-square&logo=cloudflare&logoColor=white)](https://developers.cloudflare.com/workers/static-assets/)
+[![Zéro dépendance](https://img.shields.io/badge/front-z%C3%A9ro%20d%C3%A9pendance-10b981?style=flat-square)](public/index.html)
+[![Licence MIT](https://img.shields.io/badge/licence-MIT-10b981?style=flat-square)](LICENSE)
+
+[![Aperçu de l'interface](docs/screenshots/accueil-desktop.jpg)](https://breach-check.tresorsorkad.workers.dev/)
+
+</div>
+
+## En une phrase
+
+Deux vérifications, un seul outil de sensibilisation :
 
 1. **E-mail** — l'adresse apparaît-elle dans des violations publiques ou des logs
-   d'infostealers ? Les fiches sont enrichies par HIBP (nombre de comptes touchés, date
-   réelle, description officielle), puis suivies d'un plan d'action.
+   d'infostealers ? Les fiches sont enrichies par Have I Been Pwned (nombre de comptes
+   touchés, date réelle, description officielle), puis suivies d'un plan d'action.
 2. **Mot de passe** — vérification dans Pwned Passwords en **k-anonymat** : seuls les
    5 premiers caractères de l'empreinte SHA-1 quittent le navigateur, la comparaison du
    suffixe est locale. Un générateur de phrases de passe 100 % local complète l'onglet.
@@ -14,6 +32,51 @@ les noms des sources, leurs dates et la liste des champs exposés.
 
 L'outil se partage (LinkedIn, Facebook, WhatsApp, copie du lien) sans jamais transmettre
 l'adresse recherchée ni un résultat : seule l'URL d'accueil est partagée.
+
+> **English** — Breach checker and password exposure tool. Look an email address up in
+> public breach data (LeakCheck public API, enriched with Have I Been Pwned metadata), or
+> test a password against Pwned Passwords with full k-anonymity: only the first 5
+> characters of the SHA-1 hash leave the browser. Static front end served by a Cloudflare
+> Worker, zero front-end dependency, no account, no analytics, no cookies. French UI,
+> MIT licensed, self-hostable in one command.
+
+## Aperçus
+
+| Résultats d'audit | Onglet mot de passe |
+| --- | --- |
+| ![Résultats d'audit](docs/screenshots/resultats-desktop.jpg) | ![Onglet mot de passe](docs/screenshots/mot-de-passe-desktop.jpg) |
+
+| Accueil mobile | Bloc de partage |
+| --- | --- |
+| ![Accueil sur mobile](docs/screenshots/accueil-mobile.jpg) | ![Bloc de partage](docs/screenshots/partage-mobile.jpg) |
+
+## Fonctionnalités
+
+- **Audit e-mail** : registre public LeakCheck (gratuit, sans clé) ou API Pro si
+  `LEAKCHECK_API_KEY` est défini, avec cache 5 minutes indexé par SHA-256 de l'adresse.
+- **Enrichissement HIBP** : les cinq premières sources récupèrent le nombre de comptes
+  touchés, la date réelle et la description officielle.
+- **Mot de passe en k-anonymat** : SHA-1 côté navigateur (`crypto.subtle.digest`), envoi du
+  seul préfixe de 5 caractères, `Add-Padding` activé, comparaison locale.
+- **Générateur de phrases de passe** : 374 mots français, `crypto.getRandomValues` avec
+  rejet du biais modulo, entropie affichée en bits.
+- **Plan d'action** : rapport copiable, téléchargeable en `.txt` ou envoyé par e-mail, et
+  checklist de six gestes concrets (2FA, gestionnaire de mots de passe, sessions actives…).
+- **Partage responsable** : LinkedIn, Facebook, WhatsApp et copie du lien, toujours sur
+  l'accueil, jamais sur une adresse recherchée.
+- **Mobile d'abord** : cibles tactiles de 44 px, aucun débordement horizontal à 390 px.
+- **Aperçus sociaux** : Open Graph et Twitter Card absolus, image 1200 × 630.
+- **Zéro dépendance front** : un fichier HTML, un module JS, aucune bibliothèque tierce.
+
+## Confidentialité
+
+- Aucune inscription, aucun cookie, aucun outil de mesure d'audience.
+- L'e-mail n'apparaît jamais dans une clé de cache : l'index est un SHA-256.
+- Le mot de passe ne quitte jamais l'appareil ; seule une empreinte partielle circule.
+- Les descriptions HIBP arrivent en texte brut et sont injectées avec `textContent`,
+  jamais avec `innerHTML`.
+- `public/_headers` applique une CSP stricte (`connect-src 'self' https://api.pwnedpasswords.com`),
+  `nosniff`, `frame-ancestors 'none'` et HSTS.
 
 ## Architecture
 
@@ -50,7 +113,15 @@ cette constante et échoue sinon.
 Le Worker ne sert que `/api/*` (`run_worker_first = ["/api/*"]`), tout le reste passe par la
 couche d'assets. `/index.html` y est redirigé en 307 vers `/`.
 
-## Déploiement
+## Démarrage local
+
+Prérequis : Node.js 20 ou plus récent. Aucune dépendance à installer.
+
+```bash
+git clone https://github.com/kadohack12/breach-check.git
+cd breach-check
+npx wrangler dev          # http://127.0.0.1:8787
+```
 
 Aucune variable d'environnement n'est nécessaire : sans clé, la fonction utilise la
 **Public API gratuite** de LeakCheck (1 requête/seconde, sans inscription). Pour passer
@@ -59,25 +130,11 @@ dans Settings → Variables and Secrets, en cochant *Secret* : la fonction bascu
 sur l'API Pro dès que la variable existe.
 
 ```bash
-npx wrangler deploy
-```
-
-Le nom du Worker est `breach-check` (`wrangler.toml`). La configuration `[assets]`
-embarque `public/` et expose le binding `ASSETS`.
-
-Développement local :
-
-```bash
-npx wrangler dev
-# pour tester le mode Pro :
+# pour tester le mode Pro en local
 echo 'LEAKCHECK_API_KEY=…' > .dev.vars
 ```
 
 `.dev.vars` est ignoré par git : ne jamais committer la clé.
-
-`public/_headers` est bien pris en charge par Workers Static Assets (vérifié avec
-`wrangler dev` : les règles CSP/HSTS sont appliquées aux réponses statiques). Les
-réponses du Worker posent leurs propres en-têtes (`Cache-Control: no-store`).
 
 ## API
 
@@ -146,6 +203,8 @@ jamais mise en cache (seuls un succès ou un 404 le sont).
 node --test 'tests/*.test.mjs'
 ```
 
+34 tests, exécutés par GitHub Actions à chaque push et chaque pull request (`.github/workflows/ci.yml`).
+
 - `tests/search.test.mjs` : modes gratuit/Pro, cache SHA-256, quota par IP, espacement
   amont, traduction des erreurs, enrichissement HIBP (champs sûrs, nettoyage HTML,
   fallback 404/500, cache 24 h, plafond de 5 sources).
@@ -156,6 +215,20 @@ node --test 'tests/*.test.mjs'
   partage statiques, image sociale réellement en 1200 × 630, favicon dimensionné, routage
   `/api/search` (slash final, 405 + `Allow`), racine et assets servis tels quels.
 
+## Déploiement
+
+```bash
+npx wrangler deploy
+```
+
+Le nom du Worker est `breach-check` (`wrangler.toml`). La configuration `[assets]`
+embarque `public/` et expose le binding `ASSETS`. Un push sur `main` déclenche aussi le
+build **Workers Builds** configuré sur le dépôt.
+
+`public/_headers` est bien pris en charge par Workers Static Assets (vérifié avec
+`wrangler dev` : les règles CSP/HSTS sont appliquées aux réponses statiques). Les
+réponses du Worker posent leurs propres en-têtes (`Cache-Control: no-store`).
+
 ## Limites assumées
 
 - Le registre interrogé n'est pas exhaustif : l'absence de résultat ne prouve pas l'absence de fuite.
@@ -165,7 +238,23 @@ node --test 'tests/*.test.mjs'
   absents de HIBP (ex. `Verifications.io`) restent sans enrichissement.
 - L'outil est un support de sensibilisation, pas un audit de sécurité.
 
+## Contribuer
+
+Les issues et pull requests sont bienvenues : correction de traduction, nouveau mot dans la
+liste du générateur, meilleure heuristique de rapprochement HIBP, ou renforcement du
+rate-limit. Lancer `node --test 'tests/*.test.mjs'` avant de proposer une modification.
+
+## Mots-clés
+
+`fuite de données` · `data breach checker` · `have i been pwned` · `pwned passwords` ·
+`k-anonymat` · `k-anonymity` · `infostealer` · `stealer logs` · `credential stuffing` ·
+`OSINT` · `cybersécurité` · `sécurité des mots de passe` · `Cloudflare Workers` ·
+`static site` · `sans tracking` · `RGPD`
+
 ## Licence et contact
 
-Projet de sensibilisation de [kadohack12](https://github.com/kadohack12) — Purple Team.
-Contact : kadohack12@proton.me
+Code sous licence [MIT](LICENSE) — réutilisable et auto-hébergeable librement.
+
+Projet de sensibilisation de [kadohack12](https://github.com/kadohack12) — Purple Team,
+Reverse & Ethical Hacking.
+Contact : kadohack12@proton.me · Démo : https://breach-check.tresorsorkad.workers.dev/
